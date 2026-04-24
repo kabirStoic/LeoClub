@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@200,400,700,500,600,300&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Clash Display", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  
+  --color-luxury-paper: #F5F5F5;
+  --color-luxury-ink: #000000;
+  --color-luxury-accent: #D4FF00; /* Neon green */
+  --color-luxury-accent-soft: #FFB5A7; /* Peach */
+  --color-punchy-orange: #FF5722;
+
+  --shadow-neo: 8px 8px 0px 0px rgba(0,0,0,1);
+  --shadow-neo-hover: 12px 12px 0px 0px rgba(0,0,0,1);
+  --shadow-neo-sm: 4px 4px 0px 0px rgba(0,0,0,1);
+}
+
+@layer base {
+  html {
+    overflow-x: hidden;
+    width: 100%;
+  }
+  body {
+    background-color: var(--color-luxury-paper);
+    color: var(--color-luxury-ink);
+    overflow-x: hidden;
+    width: 100%;
+    @apply antialiased font-sans border-t-[6px] border-black;
+  }
+}
+
+.btn-neo {
+  @apply border-4 border-black shadow-neo transition-all duration-200 font-display uppercase font-black tracking-wider;
+}
+.btn-neo:hover {
+  @apply -translate-x-1 -translate-y-1 shadow-neo-hover;
+}
+.btn-neo:active {
+  @apply translate-x-1 translate-y-1 shadow-none;
+}
+
+.card-neo {
+  @apply bg-white border-4 border-black shadow-neo;
+}
+
+.grid-breaker {
+  -webkit-text-stroke: 2px black;
+  color: transparent;
+  transition: color 0.3s ease, -webkit-text-stroke 0.3s ease;
+}
+.grid-breaker:hover {
+  color: var(--color-luxury-accent);
+  -webkit-text-stroke: 2px black;
+}

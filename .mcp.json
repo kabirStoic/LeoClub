@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "serverUrl": "https://mcp.supabase.com/mcp?project_ref=bgfrgfheyqbgxxsmztsl",
+      "headers": {
+        "Authorization": "Bearer sbp_628c3af200e88fc819caa701572f9e3a62e28b86"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "LEO Fashion",
+  "description": "A premium, futuristic luxury streetwear e-commerce platform with 3D product previews and AR try-on.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["3D", "AR", "E-commerce", "Stripe"]
+}
