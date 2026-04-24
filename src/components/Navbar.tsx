@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useStore } from '../store/useStore';
 import { useAuth } from '../lib/useAuth';
 import { cn } from '../lib/utils';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
 const CLOTHING_CATEGORIES = [
@@ -41,6 +41,9 @@ export function Navbar() {
   const { items, totalItems, totalPrice, updateQuantity, removeItem, clearCart } = useStore();
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const currentCategory = queryParams.get('category')?.replace('_', ' ') || 'All Units';
   const collectionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -103,7 +106,7 @@ export function Navbar() {
     <>
       <header className="fixed top-0 left-0 w-full z-50 bg-white border-b-4 border-black">
         {/* Top Utility Bar */}
-        <div className="w-full border-b border-black/[0.03] px-8 py-2 flex items-center justify-between text-[10px] bg-white/50">
+        <div className="w-full border-b border-black/5 px-8 py-2 flex items-center justify-between text-[10px] bg-white">
           <div className="flex items-center gap-2">
             <span className="font-bold uppercase tracking-widest opacity-80">Enter Pincode</span>
             <span className="opacity-30">-</span>
@@ -116,7 +119,7 @@ export function Navbar() {
         </div>
 
         {/* Main Branding Bar */}
-        <div className="w-full flex items-center justify-between px-6 md:px-10 py-3 md:py-4 border-b border-black/[0.03]">
+        <div className="w-full flex items-center justify-between px-6 md:px-10 py-3 md:py-4 border-b border-black/5">
           {/* Left: Hamburger (Collections) + Mobile Menu */}
           <div className="flex-1 flex items-center gap-3">
             {/* Hamburger menu for mobile */}
@@ -249,17 +252,25 @@ export function Navbar() {
         <div className="w-full bg-[#FFB5A7] border-b-4 border-black overflow-x-auto no-scrollbar hidden md:block">
           <div className="max-w-screen-xl mx-auto flex items-center justify-start md:justify-center px-8">
             {CLOTHING_CATEGORIES.map((cat) => (
-              <Link
-                key={cat}
-                to={`/shop?category=${cat.replace(' ', '_')}`}
-                className={cn(
-                  "px-6 py-4 text-xs font-display font-black uppercase tracking-wider transition-all relative group/link whitespace-nowrap",
-                  "text-black hover:text-[#FF5722]"
-                )}
-              >
-                {cat}
-                <div className="absolute bottom-0 left-1/2 w-0 h-1 bg-black group-hover/link:w-full group-hover/link:left-0 transition-all duration-300" />
-              </Link>
+                <div className="relative h-full flex items-center">
+                  <Link
+                    key={cat}
+                    to={`/shop?category=${cat.replace(' ', '_')}`}
+                    className={cn(
+                      "px-6 py-4 text-[10px] font-display font-black uppercase tracking-wider transition-all relative group/link whitespace-nowrap z-10",
+                      currentCategory === cat ? "text-[#FF5722]" : "text-black hover:text-[#FF5722]"
+                    )}
+                  >
+                    {cat}
+                  </Link>
+                  {currentCategory === cat && (
+                    <motion.div 
+                      layoutId="nav-active"
+                      className="absolute bottom-0 left-0 right-0 h-1 bg-[#FF5722] z-20"
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                    />
+                  )}
+                </div>
             ))}
           </div>
         </div>

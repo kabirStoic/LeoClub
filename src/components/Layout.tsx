@@ -5,7 +5,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen w-full relative font-sans bg-luxury-paper text-luxury-ink">
       <Navbar />
       {/* pt accounts for navbar height: utility bar ~34px + brand bar ~88px + category bar ~46px = ~168px */}
-      <main className="relative z-10 pt-[168px] w-full">
+      <main className="relative z-10 pt-[160px] w-full">
         {children}
       </main>
 

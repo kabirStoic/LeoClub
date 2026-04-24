@@ -16,8 +16,7 @@ export default defineConfig(({mode}) => {
       },
     },
     server: {
-      // HMR is disabled to prevent WebSocket errors and flickering
-      hmr: false,
+      hmr: true,
     },
   };
 });

@@ -7,37 +7,76 @@ export default function Home() {
   return (
     <div className="overflow-x-hidden bg-[#F5F5F5] font-sans text-black w-full">
       {/* Hero Section */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-white border-b-8 border-black">
-        <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-20">
-          <img 
-            src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
-            alt="Active people" 
-            className="w-full h-full object-cover grayscale" 
+      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-white border-b-8 border-black pt-12 pb-12">
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          {/* Animated Background Elements */}
+          <div className="absolute top-20 left-[5%] w-[15vw] h-[15vw] bg-[#FF5722] rounded-full border-4 border-black shadow-neo mix-blend-multiply blur-3xl opacity-20 animate-pulse"></div>
+          <div className="absolute bottom-20 right-[5%] w-[20vw] h-[20vw] bg-[#D4FF00] border-4 border-black shadow-neo transform rotate-12 mix-blend-multiply blur-3xl opacity-20"></div>
+          
+          {/* Floating Clothing Elements */}
+          <motion.img 
+            src="/images/black_leather_jacket.png"
+            initial={{ y: 20, rotate: -5, opacity: 0 }}
+            animate={{ y: [0, -20, 0], rotate: [-5, 5, -5], opacity: 0.8 }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-[15%] right-[10%] w-[18vw] grayscale hover:grayscale-0 transition-all duration-500 hidden lg:block"
+          />
+          <motion.img 
+            src="/images/green_linen_shirt.png"
+            initial={{ y: -20, rotate: 10, opacity: 0 }}
+            animate={{ y: [0, 25, 0], rotate: [10, -10, 10], opacity: 0.8 }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+            className="absolute bottom-[10%] left-[8%] w-[16vw] grayscale hover:grayscale-0 transition-all duration-500 hidden lg:block"
+          />
+          <motion.img 
+            src="/images/brown_suede_jacket.png"
+            initial={{ x: -20, rotate: -15, opacity: 0 }}
+            animate={{ x: [0, 15, 0], rotate: [-15, 15, -15], opacity: 0.6 }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+            className="absolute top-[40%] left-[5%] w-[14vw] grayscale hover:grayscale-0 transition-all duration-500 hidden xl:block"
           />
         </div>
         
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
-          <h1 className="text-[12vw] leading-none font-display font-black uppercase tracking-tighter mb-6 relative group cursor-crosshair">
-            <span className="block hover:text-[#D4FF00] transition-colors duration-300">LEO Fashion</span>
-            <span className="block grid-breaker">Wear Brand</span>
-          </h1>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <h1 className="text-[8vw] leading-[0.85] font-display font-black uppercase tracking-tighter mb-4 relative group cursor-crosshair">
+              <span className="block hover:text-[#D4FF00] transition-colors duration-300">LEO Fashion</span>
+              <span className="block text-[6vw] grid-breaker mt-[-1vw]">Wear Brand</span>
+            </h1>
+          </motion.div>
           
-          <p className="text-xl md:text-3xl font-bold max-w-3xl mb-12 bg-black text-white p-4 border-4 border-black shadow-neo inline-block transform -rotate-2">
-            Technical apparel for recreation. Uncomplicate your active life.
-          </p>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            <p className="text-lg md:text-2xl font-bold max-w-2xl mb-10 bg-black text-white px-6 py-3 border-4 border-black shadow-neo inline-block transform -rotate-1">
+              Technical apparel for recreation. Uncomplicate your active life.
+            </p>
+          </motion.div>
           
-          <div className="flex flex-wrap gap-6 justify-center">
-            <Link to="/shop?category=Women" className="btn-neo bg-[#D4FF00] text-black px-12 py-5 text-2xl flex items-center justify-center">
+          <motion.div 
+            className="flex flex-wrap gap-4 justify-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+          >
+            <Link to="/shop?category=Women" className="btn-neo bg-[#D4FF00] text-black px-10 py-4 text-xl flex items-center justify-center hover:scale-105 transition-transform">
               Shop Women
             </Link>
-            <Link to="/shop?category=Men" className="btn-neo bg-[#FFB5A7] text-black px-12 py-5 text-2xl flex items-center justify-center">
+            <Link to="/shop?category=Men" className="btn-neo bg-[#FFB5A7] text-black px-10 py-4 text-xl flex items-center justify-center hover:scale-105 transition-transform">
               Shop Men
             </Link>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="absolute top-20 left-6 w-20 h-20 bg-[#FF5722] rounded-full border-4 border-black shadow-neo mix-blend-multiply animate-pulse z-0"></div>
-        <div className="absolute bottom-12 right-12 w-32 h-32 bg-[#D4FF00] border-4 border-black shadow-neo transform rotate-12 mix-blend-multiply z-0"></div>
+        {/* Static Decorative Elements */}
+        <div className="absolute top-1/4 right-[25%] w-12 h-12 border-4 border-black rounded-full animate-spin-slow hidden md:block"></div>
+        <div className="absolute bottom-1/4 left-[30%] w-8 h-8 bg-black transform rotate-45 hidden md:block"></div>
       </section>
 
       {/* Marquee Product Slider */}

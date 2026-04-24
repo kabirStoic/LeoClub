@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PRODUCTS } from '../constants';
 import { useStore } from '../store/useStore';
-import { ShoppingBag, SlidersHorizontal, X, Heart } from 'lucide-react';
+import { ShoppingBag, Heart } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '../lib/utils';
 import { supabase } from '../lib/supabase';
@@ -111,115 +111,26 @@ export default function Shop() {
   const displayTitle = activeCategory === 'All Units' ? 'All Collection' : activeCategory;
 
   return (
-    <div className="w-full bg-[#F5F5F5] min-h-screen">
-      <div className="bg-white border-b-4 border-black px-4 md:px-10 py-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-black/30 mb-3">
-            <button onClick={() => navigate('/shop')} className="hover:text-black transition-colors">Shop</button>
-            {activeCategory !== 'All Units' && (
-              <>
-                <span>/</span>
-                <span className="text-black">{activeCategory}</span>
-              </>
-            )}
-          </div>
-
-          <div className="flex items-end justify-between gap-4 flex-wrap">
-            <div>
-              <h1 className="text-5xl md:text-7xl font-display font-black uppercase tracking-tighter leading-none text-black">
-                {displayTitle}
-              </h1>
-              <p className="text-xs font-bold tracking-[0.3em] text-black/30 mt-2 uppercase">
-                {filteredProducts.length} {filteredProducts.length === 1 ? 'Item' : 'Items'}
-              </p>
+    <div className="w-full bg-white min-h-screen pt-0">
+      <div className="max-w-7xl mx-auto px-4 md:px-10">
+        <div className="flex flex-col items-center justify-center mb-16">
+          <h1 className="text-5xl md:text-8xl font-display font-black uppercase tracking-tighter leading-none text-black mb-6">
+            {displayTitle}
+          </h1>
+          <div className="flex items-center gap-8 w-full max-w-lg">
+            <div className="h-[2px] flex-1 bg-black/10" />
+            <div className="relative group">
+              <div className="absolute inset-0 bg-black translate-x-[6px] translate-y-[6px]" />
+              <div className="relative bg-white border-4 border-black px-8 py-3">
+                <span className="text-xs font-black tracking-[0.4em] text-[#FF5722] uppercase">
+                  PIECES // {filteredProducts.length}
+                </span>
+              </div>
             </div>
-
-            <button
-              onClick={() => setShowFilters(v => !v)}
-              className={cn(
-                "flex items-center gap-2 px-4 py-2 border-2 border-black font-display font-black text-xs uppercase tracking-widest transition-all",
-                showFilters ? "bg-black text-[#D4FF00]" : "bg-white text-black hover:bg-[#D4FF00]"
-              )}
-            >
-              {showFilters ? <X size={14} /> : <SlidersHorizontal size={14} />}
-              {showFilters ? 'Close' : 'Filter'}
-            </button>
+            <div className="h-[2px] flex-1 bg-black/10" />
           </div>
-
-          <div className="flex flex-wrap gap-2 mt-5">
-            {CATEGORIES.map(cat => (
-              <button
-                key={cat}
-                onClick={() => navigate(`/shop?category=${cat.replace(' ', '_')}`)}
-                className={cn(
-                  "px-4 py-2 text-xs font-display font-black uppercase tracking-wider border-2 transition-all",
-                  activeCategory === cat
-                    ? "bg-black text-[#D4FF00] border-black"
-                    : "bg-white text-black border-black/20 hover:border-black hover:bg-[#D4FF00]"
-                )}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          <AnimatePresence>
-            {showFilters && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.2 }}
-                className="overflow-hidden"
-              >
-                <div className="pt-5 mt-5 border-t-2 border-black/10 flex flex-wrap gap-10">
-                  <div>
-                    <p className="text-[9px] font-black uppercase tracking-widest text-black/40 mb-2">Color</p>
-                    <div className="flex flex-wrap gap-2">
-                      {availableColors.map(color => (
-                        <button
-                          key={color}
-                          onClick={() => setSelectedColor(color)}
-                          className={cn(
-                            "px-3 py-1.5 text-[10px] font-black tracking-wider border-2 transition-all uppercase",
-                            selectedColor === color
-                              ? "bg-black text-white border-black"
-                              : "bg-white text-black/50 border-black/10 hover:border-black hover:text-black"
-                          )}
-                        >
-                          {color}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="text-[9px] font-black uppercase tracking-widest text-black/40 mb-2">Material</p>
-                    <div className="flex flex-wrap gap-2">
-                      {availableMaterials.map(mat => (
-                        <button
-                          key={mat}
-                          onClick={() => setSelectedMaterial(mat)}
-                          className={cn(
-                            "px-3 py-1.5 text-[10px] font-black tracking-wider border-2 transition-all uppercase",
-                            selectedMaterial === mat
-                              ? "bg-black text-white border-black"
-                              : "bg-white text-black/50 border-black/10 hover:border-black hover:text-black"
-                          )}
-                        >
-                          {mat}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 md:px-10 py-8">
         {filteredProducts.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-32 text-center">
             <ShoppingBag size={64} strokeWidth={0.5} className="opacity-10 mb-4" />
@@ -232,68 +143,89 @@ export default function Shop() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 pb-32">
             {filteredProducts.map((product, i) => (
               <motion.div
                 key={product.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04, duration: 0.4 }}
-                className="group bg-white border-2 border-black flex flex-col hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all duration-200"
+                className="group relative flex flex-col transition-all duration-200"
               >
-                <div className="relative aspect-square bg-[#F9F9F9] overflow-hidden border-b-2 border-black">
-                  <span className="absolute top-3 left-3 z-10 bg-white border border-black/10 text-[9px] font-black uppercase tracking-widest px-2 py-1 text-black/40">
-                    {product.category}
-                  </span>
-
-                  <button 
-                    onClick={() => toggleWishlist(product.id)}
-                    className="absolute top-3 right-3 z-10 p-2 bg-white/80 backdrop-blur-sm border-2 border-black hover:bg-[#D4FF00] transition-colors"
-                  >
-                    <Heart 
-                      size={14} 
-                      className={cn(wishlistIds.has(product.id) ? "fill-[#FF5722] text-[#FF5722]" : "text-black")} 
-                    />
-                  </button>
+                {/* Image Container */}
+                <div className="relative aspect-[3/4] bg-[#F9F9F9] overflow-hidden border-4 border-black">
+                  {/* Wishlist Button - Only functional icon on image */}
+                  <div className="absolute top-6 right-6 z-20">
+                    <button 
+                      onClick={() => toggleWishlist(product.id)}
+                      className="relative w-12 h-12 bg-white border-4 border-black flex items-center justify-center shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all"
+                    >
+                      <Heart 
+                        size={20} 
+                        className={cn(wishlistIds.has(product.id) ? "fill-[#FF5722] text-[#FF5722]" : "text-black")} 
+                      />
+                    </button>
+                  </div>
 
                   <Link to={`/product/${product.id}`} className="block w-full h-full">
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover grayscale-[0.3] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                     />
                   </Link>
                 </div>
 
-                <div className="p-4 flex flex-col flex-1">
-                  <div className="flex-1">
-                    <Link to={`/product/${product.id}`}>
-                      <h3 className="font-display font-black text-sm uppercase tracking-tight leading-tight mb-1 hover:text-[#FF5722] transition-colors">
-                        {product.name}
-                      </h3>
-                    </Link>
-                    <p className="text-[10px] font-bold text-black/40 uppercase tracking-widest">
-                      {product.color} · {product.material}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between mt-4 pt-3 border-t-2 border-black/5">
-                    <span className="text-xl font-display font-black">
+                {/* Info Container - No Name, Just Price and Bag */}
+                <div className="py-6 flex flex-col flex-1">
+                  <div className="flex items-center justify-between mt-auto pt-4 border-t-2 border-black">
+                    <span className="text-2xl font-display font-black">
                       ${product.price}
                     </span>
 
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => handleAddItem(product)}
                       className={cn(
-                        "flex items-center gap-1.5 px-3 py-2 border-2 border-black text-[10px] font-display font-black uppercase tracking-wider transition-all",
+                        "relative flex items-center gap-2 px-5 py-3 border-4 border-black text-[11px] font-display font-black uppercase tracking-wider transition-all overflow-hidden",
                         addedId === product.id
-                          ? "bg-[#D4FF00] text-black scale-95"
-                          : "bg-black text-white hover:bg-[#D4FF00] hover:text-black"
+                          ? "bg-[#D4FF00] text-black"
+                          : "bg-black text-white hover:bg-[#D4FF00] hover:text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)]"
                       )}
                     >
-                      <ShoppingBag size={11} />
-                      {addedId === product.id ? 'Added!' : 'Add'}
-                    </button>
+                      <AnimatePresence mode="wait">
+                        {addedId === product.id ? (
+                          <motion.div
+                            key="added"
+                            initial={{ y: 20, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            exit={{ y: -20, opacity: 0 }}
+                            className="flex items-center gap-2"
+                          >
+                            <motion.span
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              transition={{ type: "spring", damping: 10, stiffness: 200 }}
+                            >
+                              ✓
+                            </motion.span>
+                            ADDED
+                          </motion.div>
+                        ) : (
+                          <motion.div
+                            key="add"
+                            initial={{ y: 20, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            exit={{ y: -20, opacity: 0 }}
+                            className="flex items-center gap-2"
+                          >
+                            <ShoppingBag size={14} />
+                            ADD TO BAG
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </motion.button>
                   </div>
                 </div>
               </motion.div>
